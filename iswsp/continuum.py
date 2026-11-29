@@ -86,9 +86,15 @@ def resolve_iswsp_budget_config(
     elif regime == "unconstrained":
         entry = rec["full"]
     elif regime == "negative":
-        entry = rec["negative_tiers"][tier]
+        if paradigm.strip().lower() in ("st", "single", "single_task") and "negative_tiers_st" in rec:
+            entry = rec["negative_tiers_st"][tier]
+        else:
+            entry = rec["negative_tiers"][tier]
     else:
-        entry = rec["positive_tiers"][tier]
+        if paradigm.strip().lower() in ("dyn", "dynamic") and "positive_tiers_dyn" in rec:
+            entry = rec["positive_tiers_dyn"][tier]
+        else:
+            entry = rec["positive_tiers"][tier]
 
     return {
         "model_key": mkey,

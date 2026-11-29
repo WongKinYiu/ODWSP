@@ -129,7 +129,7 @@ ISWSP_PAPER_MODELS: dict[str, SegmenterSpec] = {
     "rfdetr_seg_n": SegmenterSpec("rfdetr_seg_n", "rfdetr_seg", "n", "RF-DETR-Seg-N", 312, 33.58, None, "rfdetr-seg-n-iswsp.pt"),
     "rfdetr_seg_s": SegmenterSpec("rfdetr_seg_s", "rfdetr_seg", "s", "RF-DETR-Seg-S", 384, 33.71, None, "rfdetr-seg-s-iswsp.pt"),
     "rfdetr_seg_m": SegmenterSpec("rfdetr_seg_m", "rfdetr_seg", "m", "RF-DETR-Seg-M", 432, 35.69, None, "rfdetr-seg-m-iswsp.pt"),
-    "rfdetr_seg_l": SegmenterSpec("rfdetr_seg_l", "rfdetr_seg", "l", "RF-DETR-Seg-L", 504, 35.87, None, "rfdetr-seg-l-iswsp.pt"),
+    "rfdetr_seg_l": SegmenterSpec("rfdetr_seg_l", "rfdetr_seg", "l", "RF-DETR-Seg-L", 504, 36.21, None, "rfdetr-seg-l-iswsp.pt"),
     "rfdetr_seg_xl": SegmenterSpec("rfdetr_seg_xl", "rfdetr_seg", "xl", "RF-DETR-Seg-XL", 624, 38.11, None, "rfdetr-seg-xl-iswsp.pt"),
     "rfdetr_seg_2xl": SegmenterSpec("rfdetr_seg_2xl", "rfdetr_seg", "2xl", "RF-DETR-Seg-2XL", 768, 38.65, None, "rfdetr-seg-2xl-iswsp.pt"),
 }
@@ -237,7 +237,12 @@ def instantiate_segmenter(
             "2xl": RFDETRSeg2XLarge,
         }
         n_cls = int(state_dict["class_embed.weight"].shape[0] - 1) if "class_embed.weight" in state_dict else 90
-        wrapper = cls_map[spec.scale](pretrain_weights=None, num_classes=n_cls, device=str(device))
+        ref_w = state_dict.get("refpoint_embed.weight")
+        extra_kw: dict[str, Any] = {}
+        if ref_w is not None and ref_w.shape[0] % 13 == 0:
+            true_nq = int(ref_w.shape[0] // 13)
+            extra_kw = {"num_queries": true_nq, "num_select": true_nq}
+        wrapper = cls_map[spec.scale](pretrain_weights=None, num_classes=n_cls, device=str(device), **extra_kw)
         model = wrapper.model.model
         model.load_state_dict(state_dict, strict=True)
         model.eval().requires_grad_(False).to(device)
@@ -329,19 +334,18 @@ class LoadedSegmenter:
                 return []
 
             rh, rw = new_unpad[1] / float(h0), new_unpad[0] / float(w0)
-            boxes = rows[:, :4].clone()
+            boxes_in = rows[:, :4].clone()
+            boxes = boxes_in.clone()
             boxes[:, [0, 2]] = ((boxes[:, [0, 2]] - left) / rw).clamp(0.0, float(w0))
             boxes[:, [1, 3]] = ((boxes[:, [1, 3]] - top) / rh).clamp(0.0, float(h0))
             scores = rows[:, 4]
             c_ids = rows[:, 5].round().long()
             coeffs = rows[:, 6:]
 
-            c_k, mh, mw = proto.shape
-            raw_m = (coeffs @ proto.view(c_k, -1)).view(rows.shape[0], mh, mw)
-            m_up = F.interpolate(raw_m.unsqueeze(1), size=(res, res), mode="bilinear", align_corners=False)
-            m_crop = m_up[:, :, max(0, top) : max(top + 1, res - bottom), max(0, left) : max(left + 1, res - right)]
-            m_orig = F.interpolate(m_crop, size=(h0, w0), mode="bilinear", align_corners=False).squeeze(1)
-            masks_bool = ops.crop_mask(m_orig, boxes) > 0.0
+            # Exact Ultralytics SegmentationValidator mask decoding (`process_mask_native` + `scale_masks().byte()`)
+            m_in = ops.process_mask_native(proto, coeffs, boxes_in, shape=(res, res))
+            m_sc = ops.scale_masks(m_in[None], (h0, w0), ratio_pad=((rh, rw), (float(left), float(top))))[0]
+            masks_bool = m_sc.byte() > 0
 
             if self.use_s2_synergy:
                 boxes, scores, _ = apply_single_pass_box_mask_synergy(boxes, scores, masks_bool)
@@ -388,7 +392,13 @@ class LoadedSegmenter:
         mask_logits = raw_out["pred_masks"].float()
         probs = torch.sigmoid(logits)
         num_cls = int(probs.shape[-1])
-        num_sel = min(300 if self.spec.family == "rfdetr_seg" else 100, int(probs.shape[1]) * num_cls)
+        # Official family-aligned top-K query selection (300 for ECSeg, postprocessor.num_select for RF-DETR-Seg)
+        official_k = (
+            int(getattr(self.postprocessor, "num_select", 300))
+            if self.spec.family == "rfdetr_seg"
+            else 300
+        )
+        num_sel = min(official_k, int(probs.shape[1]) * num_cls)
         top_scores, top_idx = torch.topk(probs.flatten(1), num_sel, dim=-1)
         top_labels = top_idx[0] % num_cls
         top_q = top_idx[0] // num_cls
@@ -408,9 +418,9 @@ class LoadedSegmenter:
             )
             keep = keep & valid_cids
 
-        scores = scores[keep][:100]
-        labels = top_labels[keep][:100]
-        q_idx = top_q[keep][:100]
+        scores = scores[keep]
+        labels = top_labels[keep]
+        q_idx = top_q[keep]
         if scores.numel() == 0:
             return []
 

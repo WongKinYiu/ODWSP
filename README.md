@@ -243,26 +243,26 @@ MS COCO `val2017` (`1.00x` Zero-Overhead Full-Matrix $\mathbf{W}_q$ IR-ISWSP, `0
 
 | Model | Test Size | Mask AP<sup>val</sup> | Mask AP<sub>75</sub><sup>val</sup> | Mask AP<sub>S</sub><sup>val</sup> | Box AP<sup>val</sup> | `S2` Mask / Box | `IR-ISWSP+` Mask / Box | Param. |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| [**YOLO26-N-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26n-seg-iswsp.pt) | 640 | **33.98%** (+0.36) | **36.33%** | **14.54%** | 39.59% | 33.98 / 39.59 | **35.58 / 41.56** | **3.13M** |
-| [**YOLO26-S-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26s-seg-iswsp.pt) | 640 | **40.14%** (+0.49) | **43.27%** | **20.65%** | 47.22% | 40.14 / 47.22 | **41.25 / 48.98** | **11.51M** |
-| [**YOLO26-M-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26m-seg-iswsp.pt) | 640 | **44.21%** (+0.61) | **48.23%** | **26.09%** | 52.16% | 44.20 / 52.16 | **45.13 / 53.62** | **27.11M** |
-| [**YOLO26-L-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26l-seg-iswsp.pt) | 640 | **45.70%** (+0.63) | **49.84%** | **27.21%** | 54.27% | 45.70 / 54.27 | **46.53 / 55.58** | **31.52M** |
-| [**YOLO26-X-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26x-seg-iswsp.pt) | 640 | **47.34%** (+0.78) | **51.71%** | **30.59%** | 56.25% | 47.34 / **56.25** | **47.83 / 57.26** | **70.69M** |
-| [**ECSeg-S-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-s-iswsp.pt) | 640 | **43.10%** (+0.26) | **46.14%** | **23.54%** | 50.29% | **43.13 / 50.35** | **44.61 / 51.87** | **10.41M** |
-| [**ECSeg-M-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-m-iswsp.pt) | 640 | 45.06% (+0.00) | 48.12% | 26.01% | 52.61% | 45.05 / **52.67** | **46.63 / 54.19** | **20.36M** |
-| [**ECSeg-L-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-l-iswsp.pt) | 640 | **47.22%** (+0.21) | **50.70%** | **28.09%** | 55.10% | **47.22 / 55.14** | **48.63 / 56.47** | **33.90M** |
-| [**ECSeg-X-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-x-iswsp.pt) | 640 | **48.30%** (+0.02) | **51.95%** | 28.68% | 56.31% | **48.30** / 56.31 | **49.53 / 57.52** | **50.88M** |
-| [**ECSeg-O365-S-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-s-iswsp.pt) | 640 | **43.88%** (+0.12) | **46.99%** | **25.05%** | 51.39% | **43.90 / 51.46** | **44.94 / 52.36** | **10.41M** |
-| [**ECSeg-O365-M-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-m-iswsp.pt) | 640 | **46.82%** (+0.05) | **50.54%** | 27.71% | 54.83% | **46.84 / 54.86** | **47.73 / 55.62** | **20.36M** |
-| [**ECSeg-O365-L-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-l-iswsp.pt) | 640 | **48.80%** (+0.06) | **52.94%** | 30.31% | 57.15% | **48.82 / 57.19** | **49.48 / 57.70** | **33.90M** |
-| [**ECSeg-O365-X-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-x-iswsp.pt) | 640 | **49.65%** (+0.00) | 53.64% | 29.84% | 57.98% | **49.66 / 58.01** | **50.31 / 58.54** | **50.88M** |
-| [**RF-DETR-Seg-N-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-n-iswsp.pt) | 312 | **40.57%** (+0.16) | **42.69%** | **16.54%** | 49.31% | **40.63 / 49.36** | **41.84 / 50.67** | **33.58M** |
-| [**RF-DETR-Seg-S-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-s-iswsp.pt) | 384 | **43.14%** (+0.10) | **45.89%** | **21.25%** | 51.60% | **43.19 / 51.68** | **44.22 / 52.90** | **33.71M** |
-| [**RF-DETR-Seg-M-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-m-iswsp.pt) | 432 | **44.90%** (+0.10) | **48.08%** | **24.07%** | 53.56% | **44.95 / 53.65** | **46.05 / 54.94** | **35.69M** |
-| [**RF-DETR-Seg-L-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-l-iswsp.pt) | 504 | **46.32%** (+0.06) | **49.57%** | **27.05%** | 54.84% | **46.37 / 54.91** | **47.47 / 56.10** | **35.87M** |
-| [**RF-DETR-Seg-XL-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-xl-iswsp.pt) | 624 | **48.31%** (+0.02) | 52.10% | **29.80%** | 56.43% | **48.34 / 56.52** | **49.26 / 57.49** | **38.11M** |
-| [**RF-DETR-Seg-2XL-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-2xl-iswsp.pt) | 768 | **49.61%** (+0.01) | **54.13%** | **32.29%** | 57.49% | **49.63 / 57.64** | **50.45 / 58.34** | **38.65M** |
-| **19-Model Mean** | — | **45.11%** (+0.21) | **48.57%** | **25.75%** | **53.07%** | **45.13 / 53.12** | **46.18 / 54.30** | **30.89M** |
+| [**YOLO26-N-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26n-seg-iswsp.pt) | 640 | **34.11%** (+0.24) | **36.39%** | **14.73%** | 39.80% | **34.12** / 39.80 | **35.93 / 41.73** | **3.13M** |
+| [**YOLO26-S-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26s-seg-iswsp.pt) | 640 | **40.19%** (+0.31) | **43.09%** | **21.61%** | 47.43% | **40.20** / 47.42 | **41.77 / 49.16** | **11.51M** |
+| [**YOLO26-M-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26m-seg-iswsp.pt) | 640 | **44.31%** (+0.41) | **48.29%** | **26.27%** | 52.39% | **44.34** / 52.38 | **45.64 / 53.79** | **27.11M** |
+| [**YOLO26-L-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26l-seg-iswsp.pt) | 640 | **45.75%** (+0.44) | **49.74%** | **27.79%** | 54.47% | **45.79 / 54.47** | **46.86 / 55.74** | **31.52M** |
+| [**YOLO26-X-Seg-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26x-seg-iswsp.pt) | 640 | **47.36%** (+0.53) | **51.65%** | **30.61%** | 56.43% | **47.41 / 56.45** | **48.26 / 57.41** | **70.69M** |
+| [**ECSeg-S-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-s-iswsp.pt) | 640 | **43.22%** (+0.27) | **46.24%** | **23.70%** | 50.47% | **43.22 / 50.53** | **44.73 / 52.03** | **10.41M** |
+| [**ECSeg-M-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-m-iswsp.pt) | 640 | 45.16% (-0.01) | **48.22%** | **26.12%** | 52.77% | 45.16 / **52.84** | **46.73 / 54.35** | **20.36M** |
+| [**ECSeg-L-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-l-iswsp.pt) | 640 | **47.32%** (+0.21) | **50.80%** | **28.24%** | 55.26% | **47.32 / 55.34** | **48.72 / 56.62** | **33.90M** |
+| [**ECSeg-X-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-x-iswsp.pt) | 640 | **48.43%** (+0.02) | **52.09%** | **28.94%** | 56.50% | **48.44 / 56.55** | **49.65 / 57.70** | **50.88M** |
+| [**ECSeg-S (O365)-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-s-iswsp.pt) | 640 | **43.99%** (+0.12) | **47.08%** | **25.19%** | 51.57% | **43.99 / 51.64** | **45.05 / 52.53** | **10.41M** |
+| [**ECSeg-M (O365)-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-m-iswsp.pt) | 640 | **46.93%** (+0.05) | **50.66%** | **27.88%** | 55.00% | **46.94 / 55.05** | **47.82 / 55.78** | **20.36M** |
+| [**ECSeg-L (O365)-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-l-iswsp.pt) | 640 | **48.90%** (+0.06) | **53.06%** | **30.41%** | 57.31% | **48.91 / 57.35** | **49.59 / 57.86** | **33.90M** |
+| [**ECSeg-X (O365)-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-x-iswsp.pt) | 640 | **49.76%** (+0.00) | **53.75%** | **30.02%** | 58.14% | **49.76 / 58.19** | **50.42 / 58.70** | **50.88M** |
+| [**RF-DETR-Seg-N-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-n-iswsp.pt) | 312 | **40.56%** (+0.15) | **42.62%** | **16.35%** | 49.31% | **40.59 / 49.40** | **41.86 / 50.66** | **33.58M** |
+| [**RF-DETR-Seg-S-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-s-iswsp.pt) | 384 | **43.14%** (+0.10) | **45.89%** | **21.25%** | 51.60% | **43.17 / 51.70** | **44.18 / 52.91** | **33.71M** |
+| [**RF-DETR-Seg-M-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-m-iswsp.pt) | 432 | **44.98%** (+0.09) | **48.16%** | **24.19%** | 53.71% | **45.00 / 53.77** | **46.12 / 55.08** | **35.69M** |
+| [**RF-DETR-Seg-L-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-l-iswsp.pt) | 504 | **46.48%** (+0.00) | **49.79%** | **27.14%** | 55.18% | **46.51 / 55.30** | **47.57 / 56.42** | **36.21M** |
+| [**RF-DETR-Seg-XL-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-xl-iswsp.pt) | 624 | **48.45%** (+0.03) | **52.23%** | **30.19%** | 56.64% | **48.46 / 56.75** | **49.38 / 57.69** | **38.11M** |
+| [**RF-DETR-Seg-2XL-ISWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-2xl-iswsp.pt) | 768 | **49.75%** (+0.00) | **54.26%** | **33.50%** | 57.71% | **49.76 / 57.83** | **50.61 / 58.55** | **38.65M** |
+| **19-Model Mean** | — | **45.20%** (+0.16) | **48.63%** | **26.01%** | **53.25%** | **45.21 / 53.30** | **46.36 / 54.46** | **31.11M** |
 
 * **Multi-Task `S1` Synergy `1.00x` Checkpoints (`v0.1.1`)**: [`yolo26n-seg-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26n-seg-syn-s1-iswsp.pt) [`yolo26m-seg-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26m-seg-syn-s1-iswsp.pt) [`yolo26x-seg-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/yolo26x-seg-syn-s1-iswsp.pt) [`ecseg-m-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-m-syn-s1-iswsp.pt) [`ecseg-l-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-l-syn-s1-iswsp.pt) [`ecseg-x-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-x-syn-s1-iswsp.pt) [`ecseg-o365coco-s-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-s-syn-s1-iswsp.pt) [`ecseg-o365coco-m-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-m-syn-s1-iswsp.pt) [`ecseg-o365coco-l-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-l-syn-s1-iswsp.pt) [`ecseg-o365coco-x-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/ecseg-o365coco-x-syn-s1-iswsp.pt) [`rfdetr-seg-n-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-n-syn-s1-iswsp.pt) [`rfdetr-seg-s-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-s-syn-s1-iswsp.pt) [`rfdetr-seg-m-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-m-syn-s1-iswsp.pt) [`rfdetr-seg-l-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-l-syn-s1-iswsp.pt) [`rfdetr-seg-xl-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-xl-syn-s1-iswsp.pt) [`rfdetr-seg-2xl-syn-s1-iswsp.pt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/rfdetr-seg-2xl-syn-s1-iswsp.pt)
 * **Cryptographic Checksums (`v0.1.1`)**: [`SHA256SUMS_v0.1.1.txt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.1/SHA256SUMS_v0.1.1.txt)
@@ -281,15 +281,15 @@ Bidirectional Latency-Budget Deployment Across 19 Instance Segmenters (`0` Weigh
 
 | Deployed Regime / Budget $\beta$ | Ext. NMS | PyTorch $B{=}1$ (ms) | TensorRT $B{=}1$ (ms) | 19-Model Mask AP<sup>val</sup> | 19-Model Box AP<sup>val</sup> |
 | :-- | :-: | :-: | :-: | :-: | :-: |
-| Official Stock (`1.00x`, $\beta=0\%$) | No | 11.57 | 1.77 | 44.895% | 53.074% |
-| **Multi-Task Contraction** ($\beta \le -10\%$) | **No** | **11.35** | **1.44** | **42.562%** | **51.026%** |
-| **IR-ISWSP** (`1.00x` Full-Matrix $\mathbf{W}_q$) | **No** | **11.57** | **1.77** | **45.107%** (+0.212) | 53.072% |
-| **IR-ISWSP-Syn** (`S2` Box $\leftrightarrow$ Mask, `1x`) | **No** | **12.55** | **1.80** | **45.125%** (+0.231) | **53.117%** (+0.044) |
-| **IR-ISWSP-Static** ($\beta \le +10\%$) | **No** | **11.81** | **1.78** | **45.204%** (+0.309) | **53.096%** (+0.023) |
-| **IR-ISWSP-Static** ($\beta \le +50\%$) | **No** | **13.18** | **2.26** | **45.627%** (+0.732) | **53.517%** (+0.443) |
-| **IR-ISWSP-Static** ($\beta \le +100\%$) | **No** | **13.81** | **2.53** | **45.746%** (+0.851) | **53.615%** (+0.541) |
-| **Dual-Geom RoI `S3`** ($K_{\text{top}}=300$) | **No** | **13.81** | **3.59** | **45.744%** (+0.849) | **53.592%** (+0.518) |
-| **IR-ISWSP+** (Unconstrained Best) | **No** | — | **10.82** | **46.183%** (+1.288) | **54.300%** (+1.227) |
+| Official Stock (`1.00x`, $\beta=0\%$) | No | 11.57 | 1.77 | 45.039% | 53.247% |
+| **Multi-Task Contraction** ($\beta \le -10\%$) | **No** | **11.37** | **1.44** | **42.527%** | **51.000%** |
+| **IR-ISWSP** (`1.00x` Full-Matrix $\mathbf{W}_q$) | **No** | **11.57** | **1.77** | **45.200%** (+0.161) | 53.246% |
+| **IR-ISWSP-Syn** (`S2` Box $\leftrightarrow$ Mask, `1x`) | **No** | **12.54** | **1.80** | **45.214%** (+0.175) | **53.303%** (+0.056) |
+| **IR-ISWSP-Static** ($\beta \le +10\%$) | **No** | **12.17** | **1.79** | **45.300%** (+0.261) | **53.278%** (+0.031) |
+| **IR-ISWSP-Static** ($\beta \le +50\%$) | **No** | **13.24** | **2.27** | **45.728%** (+0.689) | **53.683%** (+0.436) |
+| **IR-ISWSP-Static** ($\beta \le +100\%$) | **No** | **13.79** | **2.54** | **45.848%** (+0.809) | **53.781%** (+0.534) |
+| **Dual-Geom RoI `S3`** ($K_{\text{top}}=300$) | **No** | **13.81** | **3.59** | **45.846%** (+0.807) | **53.763%** (+0.516) |
+| **IR-ISWSP+** (Unconstrained Best) | **No** | — | **10.82** | **46.362%** (+1.323) | **54.459%** (+1.212) |
 
 ``` shell
 # 1) Evaluate 1.00x IR-ISWSP (Mask AP + Box AP) on MS COCO val2017
