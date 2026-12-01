@@ -3,9 +3,11 @@
 Implementation of papers in [ODWSP](https://github.com/WongKinYiu/ODWSP):
 * **Object Detection (`IR-ODWSP`, `v0.1.0`)** — [Reparameterizing Your Object Detectors for Weight Space Programming](https://arxiv.org/abs/2611.29882)
 * **Instance Segmentation (`IR-ISWSP`, added in `v0.1.1`)** — [Reparameterizing Your Instance Segmenter for Weight Space Programming](./ISWSP.md)
+* **Pose Estimation (`IR-PEWSP`, added in `v0.1.2`)** — [Reparameterizing Your Pose Estimator for Weight Space Programming](./PEWSP.md)
 
 [![arXiv](https://img.shields.io/badge/cs.CV-arXiv-B31B1B.svg)](https://arxiv.org/abs/2611.29882)
-[![Release](https://img.shields.io/github/v/release/WongKinYiu/ODWSP?color=blue)](https://github.com/WongKinYiu/ODWSP/releases/tag/v0.1.1)
+[![Release](https://img.shields.io/github/v/release/WongKinYiu/ODWSP?color=blue)](https://github.com/WongKinYiu/ODWSP/releases/tag/v0.1.2)
+[![v0.1.1](https://img.shields.io/badge/v0.1.1-ISWSP-informational.svg)](https://github.com/WongKinYiu/ODWSP/releases/tag/v0.1.1)
 [![v0.1.0](https://img.shields.io/badge/v0.1.0-ODWSP-informational.svg)](https://github.com/WongKinYiu/ODWSP/releases/tag/v0.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
@@ -126,9 +128,10 @@ cd ODWSP
 pip install -r requirements.txt
 pip install -e .
 
-# run zero-gradient & mathematical equivalence unit tests (ODWSP + ISWSP)
+# run zero-gradient & mathematical equivalence unit tests (ODWSP + ISWSP + PEWSP)
 python tests/test_odwsp.py -v
 python tests/test_iswsp.py -v
+python tests/test_pewsp.py -v
 ```
 
 </details>
@@ -310,6 +313,85 @@ python calibrate_iswsp.py --mode stem_whiten
 ```
 
 
+## Pose Estimation — IR-PEWSP (`v0.1.2`)
+
+`v0.1.2` adds **IR-PEWSP** (*Reparameterizing Your Pose Estimator for Weight Space Programming*) across **14 official pretrained multi-person pose estimators** (`YOLO26-Pose`, `EdgeCrafter-Pose / ECPose`, and `RF-DETR-Keypoint`) with `0` backpropagation, `0` external NMS / OKS-NMS, and full backward compatibility with all `v0.1.0` ODWSP and `v0.1.1` ISWSP APIs and checkpoints. See [`PEWSP.md`](./PEWSP.md) for the complete architecture, operator, and deployment guide.
+
+<div align="center">
+    <a href="./PEWSP.md">
+        <img src="./figure/pewsp_teaser.png" width="95%"/>
+    </a>
+</div>
+
+MS COCO `val2017` (`1.00x` Zero-Overhead Multi-Task Joint-Fold IR-PEWSP, `0%` Extra Params, `0%` Extra FLOPs, `v0.1.2` Release)
+
+<details><summary> <b>Expand (14 Pose Estimators — `v0.1.2` Weights)</b> </summary>
+
+| Model | Test Size | OKS AP<sup>val</sup> | OKS AP<sub>75</sub><sup>val</sup> | Person Box AP<sup>val</sup> | `RLE-Syn` OKS / Box | `Dual-Geom` OKS / Box | `IR-PEWSP+` OKS / Box | Param. |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| [**YOLO26-N-Pose-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/yolo26n-pose-pewsp.pt) | 640 | **57.44%** (+0.28) | **62.12%** | 51.64% | **57.97** / 51.65 | **58.88 / 52.23** | **60.06 / 51.61** | **3.68M** |
+| [**YOLO26-S-Pose-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/yolo26s-pose-pewsp.pt) | 640 | **63.37%** (+0.31) | **69.18%** | 55.71% | **63.87** / 55.68 | **64.39 / 56.14** | **65.29 / 55.55** | **11.81M** |
+| [**YOLO26-M-Pose-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/yolo26m-pose-pewsp.pt) | 640 | **69.11%** (+0.36) | **75.67%** | 58.01% | **69.91** / 58.01 | **70.11 / 58.33** | **70.29 / 57.63** | **24.22M** |
+| [**YOLO26-L-Pose-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/yolo26l-pose-pewsp.pt) | 640 | **70.73%** (+0.38) | **77.62%** | 58.53% | **71.51** / 58.53 | **71.52 / 58.79** | **72.01 / 58.31** | **28.63M** |
+| [**YOLO26-X-Pose-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/yolo26x-pose-pewsp.pt) | 640 | **71.94%** (+0.31) | **79.03%** | 59.41% | **73.01** / 59.41 | **72.61 / 59.66** | **73.17 / 59.06** | **62.73M** |
+| [**ECPose-S-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-s-pewsp.pt) | 640 | **68.90%** (+0.00) | **75.18%** | 25.07% | **68.90** / 25.07 | **69.56 / 25.24** | **70.39 / 25.41** | **9.99M** |
+| [**ECPose-M-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-m-pewsp.pt) | 640 | **72.44%** (-0.00) | **78.65%** | 25.27% | **72.46** / 25.29 | **72.89 / 25.49** | **73.65 / 25.56** | **19.98M** |
+| [**ECPose-L-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-l-pewsp.pt) | 640 | **72.50%** (-0.07) | **78.72%** | 25.79% | **72.50** / 25.79 | **73.06 / 25.96** | **74.00 / 26.02** | **34.57M** |
+| [**ECPose-X-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-x-pewsp.pt) | 640 | **74.82%** (+0.00) | **81.59%** | 25.91% | **74.82** / 25.92 | **75.11 / 26.11** | **75.96 / 26.17** | **51.54M** |
+| [**ECPose-S (O365)-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-o365coco-s-pewsp.pt) | 640 | **69.71%** (+0.00) | **76.20%** | 25.42% | **69.71** / 25.44 | **70.41 / 25.60** | **70.81 / 25.53** | **9.99M** |
+| [**ECPose-M (O365)-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-o365coco-m-pewsp.pt) | 640 | **73.13%** (+0.01) | **79.39%** | 25.59% | **73.15** / 25.60 | **73.56 / 25.82** | **74.10 / 25.85** | **19.98M** |
+| [**ECPose-L (O365)-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-o365coco-l-pewsp.pt) | 640 | **74.46%** (+0.00) | **81.12%** | 25.99% | **74.46** / 25.99 | **74.88 / 26.17** | **74.92 / 26.11** | **34.57M** |
+| [**ECPose-X (O365)-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/ecpose-o365coco-x-pewsp.pt) | 640 | **75.97%** (+0.02) | **82.74%** | 25.90% | **75.97** / 25.90 | **76.28 / 26.06** | **76.27 / 26.12** | **51.54M** |
+| [**RF-DETR-KP-XL-PEWSP**](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/rfdetr-kp-xl-pewsp.pt) | 576 | **72.10%** (+0.20) | **79.09%** | 51.63% | **72.10** / 51.63 | **72.64 / 51.95** | **73.52 / 52.26** | **40.72M** |
+| **14-Model Mean** | — | **70.47%** (+0.13) | **76.88%** | **38.56%** | **70.74 / 38.57** | **71.13 / 38.82** | **71.74 / 38.66** | **28.85M** |
+
+* **Cryptographic Checksums (`v0.1.2`)**: [`SHA256SUMS_v0.1.2.txt`](https://github.com/WongKinYiu/ODWSP/releases/download/v0.1.2/SHA256SUMS_v0.1.2.txt)
+
+</details>
+
+<br/>
+
+Bidirectional Latency-Budget Deployment Across 14 Pose Estimators (`0` Weight Retraining, `0` External NMS / OKS-NMS)
+
+<div align="center">
+    <a href="./PEWSP.md">
+        <img src="./figure/pewsp_continuum.png" width="92%"/>
+    </a>
+</div>
+
+| Deployed Regime / Budget $\beta$ | Ext. NMS | PyTorch $B{=}1$ (ms) | TensorRT $B{=}1$ (ms) | 14-Model OKS AP<sup>val</sup> | 14-Model Box AP<sup>val</sup> |
+| :-- | :-: | :-: | :-: | :-: | :-: |
+| Official Stock (`1.00x`, $\beta=0\%$) | No | 13.43 | 1.65 | 70.34% | 38.47% |
+| **Multi-Task Contraction** ($\beta \le -10\%$) | **No** | **12.08** | **1.45** | **67.89%** | **36.38%** |
+| **IR-PEWSP** (`1.00x` Multi-Task Joint-Fold) | **No** | **13.43** | **1.65** | **70.47%** (+0.13) | **38.56%** (+0.09) |
+| **IR-PEWSP-Syn** (Dormant RLE, `1x`) | **No** | **13.96** | **1.67** | **70.74%** (+0.40) | **38.57%** (+0.09) |
+| **IR-PEWSP-Static** ($\beta \le +10\%$) | **No** | **13.71** | **1.66** | **70.70%** (+0.36) | 38.33% |
+| **IR-PEWSP-Static** ($\beta \le +50\%$) | **No** | **13.64** | **2.09** | **71.00%** (+0.65) | **38.77%** (+0.29) |
+| **IR-PEWSP-Static** ($\beta \le +100\%$) | **No** | **13.75** | **2.38** | **71.14%** (+0.79) | **38.82%** (+0.35) |
+| **Dual-Geom InfoFilter** (Seq. 2-View) | **No** | **16.37** | **3.35** | **71.13%** (+0.79) | **38.82%** (+0.35) |
+| **IR-PEWSP+** (Unconstrained Best) | **No** | — | **10.31** | **71.74%** (+1.40) | **38.66%** (+0.18) |
+
+``` shell
+# 1) Evaluate 1.00x IR-PEWSP (Keypoint OKS AP + Person Box AP) on MS COCO val2017
+python val_pewsp.py --model yolo26x_pose --weights ./yolo26x-pose-pewsp.pt --coco-root /coco --device 0
+python val_pewsp.py --model yolo26x_pose --weights ./yolo26x-pose-pewsp.pt --rle-syn --coco-root /coco --device 0
+python val_pewsp.py --model rfdetr_kp_xl --weights ./rfdetr-kp-xl-pewsp.pt --dual-geom --coco-root /coco --device 0
+
+# 2) Visual multi-person pose inference (17-joint skeletons + person boxes)
+python pose.py --model yolo26x_pose --weights ./yolo26x-pose-pewsp.pt --rle-syn --source ./images --conf 0.25 --device 0 --output ./runs/pose/1x
+
+# 3) Inspect all 14-model bidirectional budgets & audit checkpoints (weights_only=True)
+python deploy_pewsp.py --model rfdetr_kp_xl --list-budgets
+python deploy_pewsp.py --inspect-ckpt ./yolo26x-pose-pewsp.pt
+
+# 4) Verify Theorem 1 tri-family pose IR, Kinematic Laplacian, Manifold SVD & Stem Whitening
+python calibrate_pewsp.py --mode anchor_stride
+python calibrate_pewsp.py --mode fdr_jacobian
+python calibrate_pewsp.py --mode manifold_svd
+python calibrate_pewsp.py --mode stem_whiten
+```
+
+
 ## Citation
 
 ```bibtex
@@ -322,6 +404,13 @@ python calibrate_iswsp.py --mode stem_whiten
 
 @misc{wang2026iswsp,
   title={Reparameterizing Your Instance Segmenter for Weight Space Programming},
+  author={Wang, Chien-Yao},
+  year={2026},
+  howpublished={\url{https://github.com/WongKinYiu/ODWSP}}
+}
+
+@misc{wang2026pewsp,
+  title={Reparameterizing Your Pose Estimator for Weight Space Programming},
   author={Wang, Chien-Yao},
   year={2026},
   howpublished={\url{https://github.com/WongKinYiu/ODWSP}}
